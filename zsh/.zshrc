@@ -93,4 +93,4 @@ source /usr/share/nvm/init-nvm.sh
 source /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
 
 # VNC to Mac Studio over Tailscale (saved VNC password, low quality + local cursor)
-alias sandobear='vncviewer -SecurityTypes=VncAuth -PasswordFile=$HOME/.config/tigervnc/sandobear.passwd -AutoSelect=0 -QualityLevel=4 -CompressLevel=1 -AlwaysCursor=1 -CursorType=System williams-mac-studio'
+alias sandobear='vncviewer -SecurityTypes=VncAuth -PasswordFile=$HOME/.config/tigervnc/sandobear.passwd -AutoSelect=0 -QualityLevel=4 -CompressLevel=1 -AlwaysCursor=1 -CursorType=System 100.88.190.96'
