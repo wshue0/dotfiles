@@ -92,5 +92,5 @@ alias o='open'
 source /usr/share/nvm/init-nvm.sh
 source /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
 
-# VNC to Mac Studio over Tailscale (saved VNC password, low quality + local cursor)
-alias sandobear='vncviewer -SecurityTypes=VncAuth -PasswordFile=$HOME/.config/tigervnc/sandobear.passwd -AutoSelect=0 -QualityLevel=4 -CompressLevel=1 -AlwaysCursor=1 -CursorType=System williams-mac-studio'
+# RustDesk to Mac Studio over Tailscale (direct IP, saved password)
+alias sandobear='rustdesk --connect 100.88.190.96 >/dev/null 2>&1 &!'

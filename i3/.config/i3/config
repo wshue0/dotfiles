@@ -228,3 +228,6 @@ for_window [class="zoom" title = "Chat"] floating enable
 for_window [class="zoom" title = "zoom"] floating enable
 for_window [class="zoom" title = "Zoom - Licensed Account"] floating enable
 for_window [class="zoom" title = "^Participants.*$"] floating enable
+
+# keyd per-app remaps (~/.config/keyd/app.conf): swap Alt/Super in RustDesk for Mac key order
+exec --no-startup-id keyd-application-mapper -d
