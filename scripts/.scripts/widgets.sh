@@ -1,13 +1,16 @@
 #!/usr/bin/env bash
 
 # Load clock and stuff
+# run a command, then keep its output on screen with the cursor hidden and no shell
+# prompt (kitty --hold drops to a shell prompt after the command exits)
+show() { printf '%s; printf "\\033[?25l"; exec sleep infinity' "$*"; }
 kitty --title vis --class vis --name vis vis &
-kitty --hold --title arch --class arch --name arch --override font_size=9 neofetch --logo &
-kitty --hold --title hexblock --class hexblock --name hexblock ~/.scripts/hex-block.sh &
-kitty --hold --title star --class star --name star starfetch -r &
+kitty --title arch --class arch --name arch --override font_size=9 sh -c "$(show neofetch --logo)" &
+kitty --title hexblock --class hexblock --name hexblock sh -c "$(show ~/.scripts/hex-block.sh)" &
+kitty --title star --class star --name star sh -c "$(show starfetch -r)" &
 kitty --title clock --class clock --name clock tty-clock -t -c &
-kitty --hold --title fetch --class fetch --name fetch --override font_size=9 neofetch --stdout &
-kitty --hold --title lyrics --class lyrics --name lyrics --override font_size=16 sptlrx --current "bold,#F5C2E7" &
+kitty --title fetch --class fetch --name fetch --override font_size=9 sh -c "$(show neofetch --stdout)" &
+kitty --title lyrics --class lyrics --name lyrics --override font_size=16 sh -c "$(show sptlrx --current \"bold,#F5C2E7\")" &
 sleep 1
 
 i3-msg '[class = "vis" instance = "vis"] floating enable, resize set 1200 700, move position 2303 790'
