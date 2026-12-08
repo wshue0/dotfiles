@@ -202,9 +202,8 @@ bindsym $mod+d [title="GCAL"] scratchpad show
 bindsym $mod+b [title="Misc"] scratchpad show
 
 # Disable focus wrapping
-# "workspace": focus never leaves the workspace (wraps to its other side instead of
-# jumping to the next monitor)
-focus_wrapping workspace
+# at an edge, focus moves to the other monitor (or stays put if there's none)
+focus_wrapping no
 
 # Toggle floating windows for all windows on workspace
 bindsym $mod+Shift+f [workspace="__focused__"] floating toggle
