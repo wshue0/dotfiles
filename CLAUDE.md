@@ -51,6 +51,7 @@ Scripts live in `scripts/.scripts/` and are added to `$PATH` via `.zshrc`.
 - **i3 workspaces:** Persisted via i3-resurrect; save/restore scripts handle workspaces 1–9 + scratch
 - **Lock screen:** `lock.sh` uses i3lock-color with blurred wallpaper; `auto_lock.sh` uses xidlehook (14min warning, 15min lock, 16min suspend); respects active audio playback
 - **Audio:** `pipewire` package adds a "Monitor Speakers (stereo)" sink (`monitor_stereo`): left channel to the HDMI monitor, right to the DP monitor. Needs the NVIDIA HDMI card on the Pro Audio profile (WirePlumber remembers it). Volume nickname "Speakers" points at it; raw `pro-output-*` sinks are blacklisted from next-node
+- **Sway notes not stored here:** Zoom runs under XWayland (`xwayland=true` in `~/.config/zoomus.conf`, kept out of the repo because Zoom writes account state there; native Wayland gives a black self-view on NVIDIA). Chrome must keep `chrome://flags/#enable-vulkan` off on Wayland (corrupted frames). NVIDIA driver pinned to 615.78.08 (`nvidia-open-dkms`, `IgnorePkg` in /etc/pacman.conf): 620.x has multi-monitor page-flip timeouts under Wayland
 - **Brightness:** External monitor brightness via ddcutil (`brightness_control.sh`, ±15%, both monitors kept in sync)
 - **File preview:** `pistol` for file type previews; `preview_ueber.sh` for FZF integration
 - **Package list backup:** `sync.sh` runs `pacman -Qe > arch/pkglist.txt` automatically
