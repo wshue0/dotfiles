@@ -162,7 +162,7 @@
     "tooltip": false,
     "on-click": "pulseaudio-control togmute",
     "on-click-right": "pavucontrol",
-    "on-click-middle": "pulseaudio-control --node-blacklist '' next-node",
+    "on-click-middle": "pulseaudio-control --node-blacklist 'alsa_output.pci-0000_08_00.1.pro-output-*' next-node",
     "on-scroll-up": "pulseaudio-control --volume-max 100 up",
     "on-scroll-down": "pulseaudio-control --volume-max 100 down",
     "return-type": "json"
