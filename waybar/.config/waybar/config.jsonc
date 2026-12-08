@@ -72,12 +72,12 @@
   "custom/music-prev": {
     "format": "󰒮",
     "tooltip": false,
-    "on-click": "~/.config/polybar/polybar-scripts/player-mpris-tail/player-mpris-tail.py previous"
+    "on-click": "playerctl -p playerctld previous"
   },
   "custom/music-next": {
     "format": "󰒭",
     "tooltip": false,
-    "on-click": "~/.config/polybar/polybar-scripts/player-mpris-tail/player-mpris-tail.py next"
+    "on-click": "playerctl -p playerctld next"
   },
   "mpris": {
     "format": "{status_icon} {artist} - {title}",
@@ -87,8 +87,8 @@
     },
     "artist-len": 20,
     "title-len": 24,
-    "on-click": "playerctl play-pause",
-    "on-click-right": "swaymsg workspace 9"
+    "on-click-right": "swaymsg workspace 9",
+    "tooltip-format": "{player}: {artist} - {title}"
   },
   "custom/brightness": {
     "format": "󰃝",
