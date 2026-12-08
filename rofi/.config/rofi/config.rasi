@@ -1,7 +1,7 @@
 configuration{
     modi: "run,drun,window";
     lines: 5;
-    font: "Hack Nerd Font 12";
+    font: "Iosevka Nerd Font 12";
     show-icons: true;
     icon-theme: "Oranchelo";
     terminal: "kitty";
@@ -11,7 +11,7 @@ configuration{
     hide-scrollbar: true;
     display-drun: "   Apps ";
     display-run: "   Run ";
-    display-window: " 﩯  window";
+    display-window: "   window";
     display-Network: " 󰤨  Network";
     dpi: 168;
     sidebar-mode: true;

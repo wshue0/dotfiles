@@ -37,7 +37,7 @@ alacritty/.config/alacritty/alacritty.toml
     → ~/.config/alacritty/alacritty.toml
 ```
 
-**Packages:** `alacritty`, `albert`, `arch`, `dunst`, `flameshot`, `git`, `gtk`, `i3`, `i3-resurrect`, `lvim`, `picom`, `pistol`, `polybar`, `ranger`, `redshift`, `rofi`, `scripts`, `spicetify`, `sptlrx`, `thunar`, `vim`, `vis`, `X-Settings`, `zathura`, `zsh`
+**Packages:** `alacritty`, `albert`, `arch`, `dunst`, `flameshot`, `git`, `gtk`, `i3`, `i3-resurrect`, `lvim`, `picom`, `pistol`, `polybar`, `ranger`, `redshift`, `rofi`, `scripts`, `spicetify`, `sptlrx`, `thunar`, `vim`, `vis`, `X-Settings`, `zathura`, `zsh`, `sway`, `waybar`, `networkmanager-dmenu`
 
 Scripts live in `scripts/.scripts/` and are added to `$PATH` via `.zshrc`.
 
@@ -47,6 +47,7 @@ Scripts live in `scripts/.scripts/` and are added to `$PATH` via `.zshrc`.
 - **Shell:** Zsh with Powerlevel10k prompt; aliases `vim→lvim`, `ls→eza`, `cat→bat`, `ra→ranger`
 - **Editor:** LunarVim (`lvim`) as `$EDITOR`
 - **WM:** i3 with polybar (status bar), picom (compositor), dunst (notifications), albert/rofi (launchers)
+- **Sway (migration in progress):** SwayFX (AUR `swayfx`) with waybar; start from a TTY with `~/.config/sway/start-sway.sh` (sets `--unsupported-gpu`, GTK text scale, Sway-only PATH for `sway/bin/rofi`). Effects in `sway/.config/sway/fx.conf` (rounded corners, no borders/shadows; NVIDIA border AA bug). Session save/restore replaces i3-resurrect: `scripts/session.py` (workspace/scratchpad/floating per window, matched by app + title), `session-restore.sh` at startup, `power.sh` saves before logout/reboot/poweroff
 - **i3 workspaces:** Persisted via i3-resurrect; save/restore scripts handle workspaces 1–9 + scratch
 - **Lock screen:** `lock.sh` uses i3lock-color with blurred wallpaper; `auto_lock.sh` uses xidlehook (14min warning, 15min lock, 16min suspend); respects active audio playback
 - **Brightness:** External monitor brightness via ddcutil (`brightness_control.sh`, ±15%)

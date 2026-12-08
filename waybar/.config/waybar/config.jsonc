@@ -1,0 +1,170 @@
+// Waybar for Sway, ported from ~/.config/polybar/config.ini (2026-12-07)
+{
+  "output": "HDMI-A-1",
+  "layer": "top",
+  "position": "bottom",
+  "height": 26,
+  "margin-left": 10,
+  "margin-right": 10,
+  "margin-bottom": 10,
+  "spacing": 0,
+  "modules-left": [
+    "tray",
+    "sway/workspaces",
+    "cpu",
+    "memory",
+    "custom/gpu-temp",
+    "custom/downloads"
+  ],
+  "modules-center": [
+    "custom/music-prev",
+    "custom/music-next",
+    "mpris"
+  ],
+  "modules-right": [
+    "custom/brightness",
+    "custom/volume",
+    "network",
+    "clock",
+    "group/power"
+  ],
+  "tray": {
+    "icon-size": 18,
+    "spacing": 8
+  },
+  "sway/workspaces": {
+    "disable-scroll": true,
+    "all-outputs": true,
+    "format": "{icon}",
+    "format-icons": {
+      "1": "󰛨",
+      "2": "󱙣",
+      "3": "",
+      "4": "$",
+      "5": "",
+      "6": "",
+      "7": "󰑈",
+      "8": "",
+      "9": "",
+      "10": "0",
+      "default": ""
+    }
+  },
+  "cpu": {
+    "interval": 1,
+    "format": "󰍛 {usage}%"
+  },
+  "memory": {
+    "interval": 5,
+    "format": " {percentage}%"
+  },
+  "custom/gpu-temp": {
+    "exec": "nvidia-smi --query-gpu=temperature.gpu --format=csv,noheader,nounits",
+    "interval": 10,
+    "format": " {}°C",
+    "tooltip": false
+  },
+  "custom/downloads": {
+    "format": "󰉍",
+    "tooltip": false,
+    "on-click": "thunar ~/Downloads"
+  },
+  "custom/music-prev": {
+    "format": "󰒮",
+    "tooltip": false,
+    "on-click": "~/.config/polybar/polybar-scripts/player-mpris-tail/player-mpris-tail.py previous"
+  },
+  "custom/music-next": {
+    "format": "󰒭",
+    "tooltip": false,
+    "on-click": "~/.config/polybar/polybar-scripts/player-mpris-tail/player-mpris-tail.py next"
+  },
+  "mpris": {
+    "format": "{status_icon} {artist} - {title}",
+    "status-icons": {
+      "playing": "",
+      "paused": ""
+    },
+    "artist-len": 20,
+    "title-len": 24,
+    "on-click": "playerctl play-pause",
+    "on-click-right": "swaymsg workspace 9"
+  },
+  "custom/brightness": {
+    "format": "󰃝",
+    "tooltip": true,
+    "on-scroll-up": "~/.scripts/brightness_control.sh 1 \"$(swaymsg -t get_outputs | jq -r '.[] | select(.focused) | .name')\"",
+    "on-scroll-down": "~/.scripts/brightness_control.sh 0 \"$(swaymsg -t get_outputs | jq -r '.[] | select(.focused) | .name')\"",
+    "tooltip-format": "Scroll: brightness of the focused monitor"
+  },
+  "network": {
+    "interface": "wlp6s0",
+    "interval": 1,
+    "format-wifi": "󰖩 {essid}",
+    "format-ethernet": "󰖩 wired",
+    "format-disconnected": "󰖪 Offline",
+    "on-click": "networkmanager_dmenu",
+    "on-click-right": "nm-connection-editor",
+    "tooltip-format": "Left: Wi-Fi menu · Right: connection editor"
+  },
+  "clock": {
+    "interval": 1,
+    "format": " {:%a, %b %d  %I:%M:%S %p}",
+    "tooltip": false
+  },
+  "group/power": {
+    "orientation": "horizontal",
+    "drawer": {
+      "transition-duration": 300,
+      "transition-left-to-right": false,
+      "children-class": "power-child"
+    },
+    "modules": [
+      "custom/power",
+      "custom/lock",
+      "custom/suspend",
+      "custom/logout",
+      "custom/reboot",
+      "custom/poweroff"
+    ]
+  },
+  "custom/power": {
+    "format": "",
+    "tooltip": false
+  },
+  "custom/lock": {
+    "format": "",
+    "tooltip-format": "Lock",
+    "on-click": "~/.config/sway/scripts/power.sh lock"
+  },
+  "custom/suspend": {
+    "format": "",
+    "tooltip-format": "Sleep",
+    "on-click": "~/.config/sway/scripts/power.sh suspend"
+  },
+  "custom/logout": {
+    "format": "󰗽",
+    "tooltip-format": "Log out (saves session)",
+    "on-click": "~/.config/sway/scripts/power.sh logout"
+  },
+  "custom/reboot": {
+    "format": "󰑐",
+    "tooltip-format": "Reboot (saves session)",
+    "on-click": "~/.config/sway/scripts/power.sh reboot"
+  },
+  "custom/poweroff": {
+    "format": "",
+    "tooltip-format": "Shut down (saves session)",
+    "on-click": "~/.config/sway/scripts/power.sh poweroff"
+  },
+  "custom/volume": {
+    "exec": "~/.config/waybar/scripts/volume.sh",
+    "tooltip": false,
+    "on-click": "pulseaudio-control togmute",
+    "on-click-right": "pavucontrol",
+    "on-click-middle": "pulseaudio-control --node-blacklist '' next-node",
+    "on-scroll-up": "pulseaudio-control --volume-max 100 up",
+    "on-scroll-down": "pulseaudio-control --volume-max 100 down",
+    "return-type": "json"
+  }
+}
