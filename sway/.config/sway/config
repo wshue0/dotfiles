@@ -275,3 +275,13 @@ for_window [app_id="^hexblock$"] floating enable, move container to workspace 10
 for_window [app_id="^star$"]     floating enable, move container to workspace 10
 for_window [app_id="^clock$"]    floating enable, move container to workspace 10
 for_window [app_id="^lyrics$"]   floating enable, move container to workspace 10
+
+### Idle: same timings as ~/.scripts/auto_lock.sh (xidlehook) on i3
+# 14 min warning, 15 min lock, 16 min suspend; lock before any suspend.
+# sway-audio-idle-inhibit blocks idle while audio plays (xidlehook --not-when-audio).
+exec swayidle -w \
+    timeout 840 'notify-send "Screen Locking In:" "1 Minute"' \
+    timeout 900 '~/.config/sway/scripts/lock.sh' \
+    timeout 960 'systemctl suspend' \
+    before-sleep '~/.config/sway/scripts/lock.sh'
+exec sway-audio-idle-inhibit

@@ -5,10 +5,7 @@
 set -u
 dir=$(dirname "$(readlink -f "$0")")
 save() { "$dir/session.py" save >/dev/null 2>&1 || notify-send "Session" "Couldn't save window session"; }
-lock() {
-  if command -v swaylock >/dev/null; then swaylock -f -i ~/.wallpapers/wallpaper_blur.png
-  else notify-send "Lock" "swaylock isn't set up yet"; return 1; fi
-}
+lock() { "$dir/lock.sh"; }
 case "${1:-}" in
   lock)     lock ;;
   suspend)  lock; systemctl suspend ;;
