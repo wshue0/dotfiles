@@ -55,11 +55,13 @@
   },
   "cpu": {
     "interval": 1,
-    "format": "󰍛 {usage}%"
+    "format": "󰍛 {usage}%",
+    "on-click": "kitty htop"
   },
   "memory": {
     "interval": 5,
-    "format": " {percentage}%"
+    "format": " {percentage}%",
+    "on-click": "kitty htop"
   },
   "custom/gpu-temp": {
     "exec": "nvidia-smi --query-gpu=temperature.gpu --format=csv,noheader,nounits",
