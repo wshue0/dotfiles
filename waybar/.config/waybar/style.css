@@ -62,6 +62,8 @@ tooltip { background: @bg; border: 1px solid @blue; border-radius: 10px; }
 
 #power { background: @bg; border-radius: 13px; padding: 0 4px; }
 #custom-power    { color: @fg;     padding: 0 8px; }
+/* open menu (drawer "expanded"): inverted power icon */
+#power.expanded #custom-power { background: @fg; color: @bg; border-radius: 10px; }
 #custom-lock     { color: @yellow; padding: 0 8px; }
 #custom-suspend  { color: @sky;    padding: 0 8px; }
 #custom-logout   { color: @green;  padding: 0 8px; }
