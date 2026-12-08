@@ -53,13 +53,6 @@ set -o vi
 # claude bindings
 alias cr='claude --resume'
 alias dotfile='vim ~/.zshrc'
-alias claude-local='ANTHROPIC_BASE_URL=http://localhost:8080 \
-  ANTHROPIC_AUTH_TOKEN=local \
-  ANTHROPIC_MODEL=qwen3.5-9b \
-  ANTHROPIC_DEFAULT_HAIKU_MODEL=qwen3.5-9b \
-  CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1 \
-  claude'
-
 # zshvim bindings
 # remove o key to prevent it from messing with Alt+O command in normal mode
 bindkey -M vicmd -r o
@@ -75,27 +68,29 @@ HISTSIZE=1000
 SAVEHIST=1000
 setopt SHARE_HISTORY
 
-# alias for opening in ranger
-alias open='function _open(){ 
-PASSED=$1
-
-if [ ! -z "${PASSED}" ]
-
-then
-
-  if [ -d "${PASSED}" ]
-
-  then 
-    thunar $1 &>/dev/null & disown && exit
-
-  else 
-    rifle $1
-
+# Clear any `open` alias left in the session by an older .zshrc before defining
+# the function: aliases expand at parse time, so re-sourcing this file with the
+# old alias present dies with "defining function based on alias `open'".
+unalias open 2>/dev/null
+# open files/folders: directories go to Thunar (then close the terminal),
+# anything else to rifle (ranger's opener). Formerly an alias that defined an
+# _open function inline, which zsh-syntax-highlighting flagged red: it parses
+# the alias expansion without executing it, so the trailing `_open` call is an
+# unknown command until the alias has actually run once in the session.
+open() {
+  setopt localoptions no_check_jobs   # exit below must never be vetoed by other jobs
+  local PASSED=$1
+  if [[ -n $PASSED ]]; then
+    if [[ -d $PASSED ]]; then
+      # &! = background AND leave the job table (no disown step to fail);
+      # </dev/null so the GUI app can't stall on the terminal's stdin
+      thunar "$PASSED" </dev/null &>/dev/null &!
+      exit
+    else
+      rifle "$PASSED"
+    fi
   fi
-
-fi
-
-};_open'
+}
 
 alias o='open'
 
