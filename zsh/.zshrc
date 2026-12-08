@@ -135,5 +135,7 @@ sandobear() {
     fi
   fi
   echo "sandobear -> $host"
-  rustdesk --connect "$host" >/dev/null 2>&1 &!
+  # X11 (XWayland under Sway), as on i3: native Wayland RustDesk takes over all keys
+  # (Sway shortcuts stop working) and its toolbar ignores clicks
+  GDK_BACKEND=x11 rustdesk --connect "$host" >/dev/null 2>&1 &!
 }
