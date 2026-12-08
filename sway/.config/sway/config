@@ -52,6 +52,11 @@ workspace $ws7 output HDMI-A-1
 workspace $ws8 output HDMI-A-1
 workspace $ws9 output HDMI-A-1
 workspace $ws10 output HDMI-A-1
+# The right monitor starts on its own spare workspace 11, so none of 1-10 opens there.
+workspace 11 output DP-2
+# Move the current workspace to the other monitor (and back) on purpose
+bindsym $mod+Ctrl+Shift+Right move workspace to output right
+bindsym $mod+Ctrl+Shift+Left  move workspace to output left
 
 ### Key bindings
 # Use pulseaudio to adjust volume in PulseAudio.
