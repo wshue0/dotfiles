@@ -37,7 +37,7 @@ alacritty/.config/alacritty/alacritty.toml
     → ~/.config/alacritty/alacritty.toml
 ```
 
-**Packages:** `alacritty`, `albert`, `arch`, `dunst`, `flameshot`, `git`, `gtk`, `i3`, `i3-resurrect`, `lvim`, `picom`, `pistol`, `polybar`, `ranger`, `redshift`, `rofi`, `scripts`, `spicetify`, `sptlrx`, `thunar`, `vim`, `vis`, `X-Settings`, `zathura`, `zsh`, `sway`, `waybar`, `networkmanager-dmenu`, `pipewire`
+**Packages:** `alacritty`, `albert`, `arch`, `dunst`, `flameshot`, `git`, `gtk`, `i3`, `i3-resurrect`, `lvim`, `picom`, `pistol`, `polybar`, `ranger`, `redshift`, `rofi`, `scripts`, `spicetify`, `sptlrx`, `thunar`, `vim`, `vis`, `X-Settings`, `zathura`, `zsh`, `sway`, `waybar`, `networkmanager-dmenu`, `pipewire`, `gammastep`
 
 Scripts live in `scripts/.scripts/` and are added to `$PATH` via `.zshrc`.
 

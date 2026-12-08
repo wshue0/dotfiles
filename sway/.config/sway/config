@@ -25,6 +25,8 @@ exec blueman-applet
 exec dunst
 exec albert
 exec keyd-application-mapper -d
+# night light (redshift on i3); settings in ~/.config/gammastep/config.ini
+exec gammastep
 
 # NVIDIA: start with `sway --unsupported-gpu`
 
