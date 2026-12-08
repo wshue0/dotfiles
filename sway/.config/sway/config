@@ -295,4 +295,5 @@ exec swayidle -w \
     timeout 900 '~/.config/sway/scripts/lock.sh' \
     timeout 960 'systemctl suspend' \
     before-sleep '~/.config/sway/scripts/lock.sh'
-exec sway-audio-idle-inhibit
+# vis (the widget visualizer) records audio nonstop; don't let it count as "audio playing"
+exec sway-audio-idle-inhibit --ignore-source-outputs vis
