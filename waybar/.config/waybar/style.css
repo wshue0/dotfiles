@@ -1,0 +1,75 @@
+/* Waybar for Sway: colors and block layout from ~/.config/polybar/config.ini (Catppuccin) */
+@define-color bg      #1E1D2F;
+@define-color fg      #D9E0EE;
+@define-color red     #F28FAD;
+@define-color green   #ABE9B3;
+@define-color blue    #96CDFB;
+@define-color yellow  #FAE3B0;
+@define-color sky     #89DCEB;
+@define-color pink    #F5C2E7;
+
+* {
+  /* CJK fallback: Sarasa Mono J shares Iosevka metrics, so Japanese titles stay centered
+     (Source Han Sans has a taller line box; polybar hid that with a ;5 offset) */
+  font-family: "Iosevka Nerd Font Propo", "Sarasa Mono J", "Source Han Sans", sans-serif;
+  font-size: 13px;
+  min-height: 0;
+  border: none;
+  border-radius: 0;
+}
+
+window#waybar { background: transparent; color: @fg; }
+tooltip { background: @bg; border: 1px solid @blue; border-radius: 10px; }
+
+/* every block: padded, pill ends added per group below */
+#tray, #workspaces, #cpu, #memory, #custom-gpu-temp, #custom-downloads,
+#custom-music-prev, #custom-music-next, #mpris,
+#custom-brightness, #custom-volume, #network, #clock, #power {
+  padding: 0 9px;
+  margin: 0;
+}
+
+/* ---- left: tray | workspaces | cpu memory gpu | downloads ---- */
+#tray { background: @bg; border-radius: 13px; }
+
+#workspaces { background: @bg; border-radius: 13px; padding: 0; }
+#workspaces button {
+  color: @yellow; background: transparent;
+  padding: 0 10px; border-radius: 13px;
+}
+#workspaces button.focused { background: @fg; color: #0a0a0a; }
+#workspaces button.urgent  { color: #CC6666; }
+#workspaces button:hover   { background: alpha(@fg, 0.2); box-shadow: none; }
+
+#cpu             { background: @bg; color: @fg;   border-radius: 13px 0 0 13px; }
+#memory          { background: @bg; color: @pink; }
+#custom-gpu-temp { background: @bg; color: @red;  border-radius: 0 13px 13px 0; }
+
+#custom-downloads { background: @fg; color: @bg; border-radius: 13px; }
+
+/* ---- center: music strip ---- */
+#custom-music-prev, #custom-music-next, #mpris { background: @blue; color: @bg; }
+#custom-music-prev { border-radius: 13px 0 0 13px; }
+#mpris             { border-radius: 0 13px 13px 0; }
+#mpris.paused      { color: alpha(@bg, 0.7); }
+
+/* ---- right: brightness volume network clock | power ---- */
+#custom-brightness { background: @red;    color: @bg; border-radius: 13px 0 0 13px; }
+#custom-volume       { background: @yellow; color: @bg; }
+#custom-volume.muted { color: alpha(@bg, 0.5); }
+#network           { background: @sky;    color: @bg; }
+#clock             { background: @green;  color: @bg; border-radius: 0 13px 13px 0; }
+
+#power { background: @bg; border-radius: 13px; padding: 0 4px; }
+#custom-power    { color: @fg;     padding: 0 8px; }
+/* open menu (drawer "expanded"): inverted power icon */
+#power.expanded #custom-power { background: @fg; color: @bg; border-radius: 10px; }
+#custom-lock     { color: @yellow; padding: 0 8px; }
+#custom-suspend  { color: @sky;    padding: 0 8px; }
+#custom-logout   { color: @green;  padding: 0 8px; }
+#custom-reboot   { color: @red;    padding: 0 8px; }
+#custom-poweroff { color: @pink;   padding: 0 8px; }
+
+/* space only between groups (bar "spacing" is 0 so strips stay joined):
+   tray | workspaces | cpu-mem-gpu | downloads      music      brightness..clock | power */
+#workspaces, #cpu, #custom-downloads, #power { margin-left: 8px; }

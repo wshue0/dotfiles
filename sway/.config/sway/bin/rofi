@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+# Sway-only rofi wrapper (on PATH via start-sway.sh). The shared ~/.config/rofi/config.rasi
+# is tuned for i3/X11: dpi 168 and a 2400x1200 px window. Under Sway's 1.75 scale that
+# double-scales the text and overflows the 2194-unit-wide output, so override both:
+# dpi 96 here renders text at the same physical size as i3, and % sizes match 2400x1200 on 4K.
+exec /usr/bin/rofi -dpi 96 -theme-str 'window { width: 62%; height: 56%; }' "$@"
