@@ -117,7 +117,8 @@
     "drawer": {
       "transition-duration": 300,
       "transition-left-to-right": false,
-      "children-class": "power-child"
+      "children-class": "power-child",
+      "click-to-reveal": true
     },
     "modules": [
       "custom/power",
