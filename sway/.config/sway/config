@@ -270,6 +270,9 @@ exec waybar
 exec_always ~/.config/sway/scripts/inactive-opacity.py 0.8
 # SwayFX-only: rounded corners + shadows (remove this line if going back to plain sway)
 include ~/.config/sway/fx.conf
+# Arch's systemd/D-Bus environment snippet: lets the screen-sharing portal
+# (xdg-desktop-portal-wlr) and other user services find this Sway session
+include /etc/sway/config.d/*
 
 ### Session restore + desktop widgets (replaces ~/.scripts/i3_restore.sh / widgets.sh)
 exec ~/.config/sway/scripts/session-restore.sh
