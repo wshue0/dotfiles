@@ -3,10 +3,11 @@
 # Idle: just the blurred wallpaper and the clock. swaylock-effects draws the clock inside
 # the indicator, so the indicator is always on but fully transparent; typing flashes key
 # segments, and the circle only fills while verifying (pink) or on a wrong password (red).
+# No status text ("verifying", "wrong", "cleared"): transparent in those states, like i3lock's
+# empty --verif-text/--wrong-text. No --fade-in: it showed the windows while fading.
 taps=FFFFFF   # keypress segments, clock text
 circ=F5C2E7   # verifying
 wrong=F28FAD  # wrong password / backspace
-dark=1E1D2F
 none=00000000
 
 exec swaylock -f \
@@ -19,5 +20,5 @@ exec swaylock -f \
   --inside-ver-color "$circ" --ring-ver-color "$circ" --line-ver-color "$none" \
   --inside-wrong-color "$wrong" --ring-wrong-color "$wrong" --line-wrong-color "$none" \
   --key-hl-color "$taps" --bs-hl-color "$wrong" \
-  --text-color "$taps" --text-clear-color "$taps" --text-ver-color "$dark" --text-wrong-color "$taps" \
-  --ignore-empty-password --fade-in 0.2
+  --text-color "$taps" --text-clear-color "$none" --text-ver-color "$none" --text-wrong-color "$none" \
+  --ignore-empty-password
