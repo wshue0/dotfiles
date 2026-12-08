@@ -267,11 +267,11 @@ include ~/.config/sway/fx.conf
 
 ### Session restore + desktop widgets (replaces ~/.scripts/i3_restore.sh / widgets.sh)
 exec ~/.config/sway/scripts/session-restore.sh
-# widget placement from ~/.scripts/widgets.sh, converted to logical px (/1.75)
-for_window [app_id="^vis$"]      floating enable, resize set 686 400, move position 1316 451, move to workspace 10
-for_window [app_id="^fetch$"]    floating enable, resize set 413 223, move position 542 857, move to workspace 10
-for_window [app_id="^arch$"]     floating enable, resize set 324 324, move position 186 803, move to workspace 10
-for_window [app_id="^hexblock$"] floating enable, resize set 886 105, move position 1246 1063, move to workspace 10
-for_window [app_id="^star$"]     floating enable, resize set 726 277, move position 105 361, move to workspace 10
-for_window [app_id="^clock$"]    floating enable, resize set 457 229, move position 1429 171, move to workspace 10
-for_window [app_id="^lyrics$"]   floating enable, resize set 571 171, move position 1373 871, move to workspace 10
+# widgets: float + workspace 10 here; size/position set by scripts/widgets.sh after they open
+for_window [app_id="^vis$"]      floating enable, move container to workspace 10
+for_window [app_id="^fetch$"]    floating enable, move container to workspace 10
+for_window [app_id="^arch$"]     floating enable, move container to workspace 10
+for_window [app_id="^hexblock$"] floating enable, move container to workspace 10
+for_window [app_id="^star$"]     floating enable, move container to workspace 10
+for_window [app_id="^clock$"]    floating enable, move container to workspace 10
+for_window [app_id="^lyrics$"]   floating enable, move container to workspace 10
