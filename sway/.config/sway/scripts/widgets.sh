@@ -16,13 +16,16 @@ declare -A place=(
 running() { swaymsg -t get_tree | jq -e --arg a "$1" '[.. | select(.app_id? == $a)] | length > 0' >/dev/null; }
 
 launch() { running "$1" || { shift; "$@" & }; }
+# run a command, then keep its output on screen with the cursor hidden and no shell
+# prompt (kitty --hold drops to a shell prompt after the command exits)
+show() { printf '%s; printf "\\033[?25l"; exec sleep infinity' "$*"; }
 launch vis      kitty --title vis --class vis vis
-launch arch     kitty --hold --title arch --class arch --override font_size=9 neofetch --logo
-launch hexblock kitty --hold --title hexblock --class hexblock ~/.scripts/hex-block.sh
-launch star     kitty --hold --title star --class star starfetch -r
+launch arch     kitty --title arch --class arch --override font_size=9 sh -c "$(show neofetch --logo)"
+launch hexblock kitty --title hexblock --class hexblock sh -c "$(show ~/.scripts/hex-block.sh)"
+launch star     kitty --title star --class star sh -c "$(show starfetch -r)"
 launch clock    kitty --title clock --class clock tty-clock -t -c
-launch fetch    kitty --hold --title fetch --class fetch --override font_size=9 neofetch --stdout
-launch lyrics   kitty --hold --title lyrics --class lyrics --override font_size=16 sptlrx --current "bold,#F5C2E7"
+launch fetch    kitty --title fetch --class fetch --override font_size=9 sh -c "$(show neofetch --stdout)"
+launch lyrics   kitty --title lyrics --class lyrics --override font_size=16 sh -c "$(show sptlrx --current \"bold,#F5C2E7\")"
 
 # wait up to 10s for each window, then size + place it
 for app in "${!place[@]}"; do
