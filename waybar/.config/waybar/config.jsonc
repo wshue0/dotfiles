@@ -93,9 +93,9 @@
   "custom/brightness": {
     "format": "󰃝",
     "tooltip": true,
-    "on-scroll-up": "~/.scripts/brightness_control.sh 1 \"$(swaymsg -t get_outputs | jq -r '.[] | select(.focused) | .name')\"",
-    "on-scroll-down": "~/.scripts/brightness_control.sh 0 \"$(swaymsg -t get_outputs | jq -r '.[] | select(.focused) | .name')\"",
-    "tooltip-format": "Scroll: brightness of the focused monitor"
+    "on-scroll-up": "~/.scripts/brightness_control.sh 1",
+    "on-scroll-down": "~/.scripts/brightness_control.sh 0",
+    "tooltip-format": "Scroll: brightness of both monitors (kept in sync)"
   },
   "network": {
     "interface": "wlp6s0",
