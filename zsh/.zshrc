@@ -21,6 +21,9 @@ alias backup='~/.scripts/backup.sh'
 alias wallpaperize='~/.scripts/wallpaper.sh'
 alias dotsync='~/.dotfiles/sync.sh'
 
+# git alias
+alias gg='git fetch && git rebase'
+
 # set terminal
 export TERMINAL=/usr/bin/kitty
 
@@ -46,6 +49,16 @@ source ~/.scripts/fzf_opts.sh
 # Created by newuser for 5.8
 source /usr/share/zsh-theme-powerlevel10k/powerlevel10k.zsh-theme
 set -o vi
+
+# claude bindings
+alias cr='claude --resume'
+alias dotfile='vim ~/.zshrc'
+alias claude-local='ANTHROPIC_BASE_URL=http://localhost:8080 \
+  ANTHROPIC_AUTH_TOKEN=local \
+  ANTHROPIC_MODEL=qwen3.5-9b \
+  ANTHROPIC_DEFAULT_HAIKU_MODEL=qwen3.5-9b \
+  CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1 \
+  claude'
 
 # zshvim bindings
 # remove o key to prevent it from messing with Alt+O command in normal mode
@@ -92,5 +105,35 @@ alias o='open'
 source /usr/share/nvm/init-nvm.sh
 source /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
 
-# RustDesk to Mac Studio over Tailscale (direct IP, saved password)
-alias sandobear='rustdesk --connect 100.88.190.96 >/dev/null 2>&1 &!'
+# The next line enables shell command completion for gcloud.
+if [ -f '/home/michmich455/google-cloud-sdk/completion.zsh.inc' ]; then . '/home/michmich455/google-cloud-sdk/completion.zsh.inc'; fi
+
+# The next line updates PATH for the Google Cloud SDK.
+if [ -f '/home/michmich455/google-cloud-sdk/path.zsh.inc' ]; then . '/home/michmich455/google-cloud-sdk/path.zsh.inc'; fi
+
+# RustDesk to Mac Studio (sandobears-mac-studio). Order:
+# 1) Tailscale IP (works anywhere once Tailscale routes)
+# 2) the Mac's LAN address as Tailscale reports it ("direct 192.168.x.x:41641")
+# 3) scan the home LAN for RustDesk's port; pick the sole host, or the one whose LAN name starts with sandobea
+unalias sandobear 2>/dev/null
+sandobear() {
+  local ts=100.88.190.96 host
+  _rd_open() { timeout 2 bash -c "exec 3<>/dev/tcp/$1/21118" 2>/dev/null; }
+  if _rd_open $ts; then host=$ts
+  else
+    host=$(tailscale status 2>/dev/null | awk -v ip=$ts '$1==ip {for(i=1;i<NF;i++) if($i=="direct") print $(i+1)}')
+    host=${host%:*}
+    if [[ $host != 192.168.* ]] || ! _rd_open $host; then
+      local -a found=(${(f)"$(for i in {2..254}; do (timeout 1 bash -c "exec 3<>/dev/tcp/192.168.1.$i/21118" 2>/dev/null && echo 192.168.1.$i) & done; wait)"})
+      if (( ${#found} > 1 )); then   # the old Mac also runs RustDesk; prefer the one named sandobea*
+        local h; for h in $found; do [[ $(getent hosts $h | awk '{print $2}') == sandobea* ]] && { found=($h); break; }; done
+      fi
+      if (( ${#found} != 1 )); then
+        echo "sandobear: can't pick the Mac; RustDesk on: ${found:-nothing}" >&2; return 1
+      fi
+      host=$found[1]
+    fi
+  fi
+  echo "sandobear -> $host"
+  rustdesk --connect "$host" >/dev/null 2>&1 &!
+}
