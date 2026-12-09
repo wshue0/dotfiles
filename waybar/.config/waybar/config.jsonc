@@ -22,12 +22,20 @@
     "mpris"
   ],
   "modules-right": [
+    "custom/hyprwhspr",
     "custom/brightness",
     "custom/volume",
     "network",
     "clock",
     "group/power"
   ],
+  // dictation status (hyprwhspr); click = start/stop, right-click = restart the service
+  "custom/hyprwhspr": {
+    "exec": "~/.config/waybar/scripts/hyprwhspr.sh",
+    "return-type": "json",
+    "on-click": "~/.config/waybar/scripts/hyprwhspr.sh record",
+    "on-click-right": "systemctl --user restart hyprwhspr.service; ~/.config/waybar/scripts/hyprwhspr.sh wake"
+  },
   "tray": {
     "icon-size": 18,
     "spacing": 8

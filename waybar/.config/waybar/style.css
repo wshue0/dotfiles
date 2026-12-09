@@ -22,7 +22,7 @@ window#waybar { background: transparent; color: @fg; }
 tooltip { background: @bg; border: 1px solid @blue; border-radius: 10px; }
 
 /* every block: padded, pill ends added per group below */
-#tray, #workspaces, #cpu, #memory, #custom-gpu-temp, #custom-downloads,
+#tray, #workspaces, #custom-hyprwhspr, #cpu, #memory, #custom-gpu-temp, #custom-downloads,
 #custom-music-prev, #custom-music-next, #mpris,
 #custom-brightness, #custom-volume, #network, #clock, #power {
   padding: 0 9px;
@@ -55,7 +55,12 @@ tooltip { background: @bg; border: 1px solid @blue; border-radius: 10px; }
 #mpris             { border-radius: 0 13px 13px 0; }
 #mpris.paused      { color: alpha(@bg, 0.7); }
 
-/* ---- right: brightness volume network clock | power ---- */
+/* ---- right: dictation | brightness volume network clock | power ---- */
+#custom-hyprwhspr           { background: @bg; color: @pink; border-radius: 13px; margin-right: 8px; }
+#custom-hyprwhspr.stopped   { color: alpha(@fg, 0.4); }
+#custom-hyprwhspr.unloaded  { color: alpha(@pink, 0.6); }
+#custom-hyprwhspr.recording { background: @red; color: @bg; }
+#custom-hyprwhspr.error     { color: @yellow; }
 #custom-brightness { background: @red;    color: @bg; border-radius: 13px 0 0 13px; }
 #custom-volume       { background: @yellow; color: @bg; }
 #custom-volume.muted { color: alpha(@bg, 0.5); }

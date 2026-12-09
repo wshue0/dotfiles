@@ -301,4 +301,6 @@ exec swayidle -w \
 exec sway-audio-idle-inhibit --ignore-source-outputs vis
 
 # hyprwhspr dictation (Alt+Shift+D; setup's default was Super+Alt+D)
-bindsym $mod+Shift+d exec /usr/lib/hyprwhspr/config/hyprland/hyprwhspr-tray.sh record
+bindsym $mod+Shift+d exec ~/.config/waybar/scripts/hyprwhspr.sh record
+# its unit is WantedBy graphical-session.target, which Sway never starts: start it here
+exec systemctl --user start hyprwhspr.service
