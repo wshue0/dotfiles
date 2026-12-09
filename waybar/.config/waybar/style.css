@@ -22,8 +22,7 @@ window#waybar { background: transparent; color: @fg; }
 tooltip { background: @bg; border: 1px solid @blue; border-radius: 10px; }
 
 /* every block: padded, pill ends added per group below */
-#tray, #workspaces, #cpu, #memory, #custom-gpu-temp, #custom-downloads,
-#custom-music-prev, #custom-music-next, #mpris,
+#tray, #workspaces, #custom-music-prev, #custom-music-next, #mpris,
 #custom-brightness, #custom-volume, #network, #clock, #power {
   padding: 0 9px;
   margin: 0;
@@ -40,6 +39,8 @@ tooltip { background: @bg; border: 1px solid @blue; border-radius: 10px; }
 #workspaces button.focused { background: @fg; color: #0a0a0a; }
 #workspaces button.urgent  { color: #CC6666; }
 #workspaces button:hover   { background: alpha(@fg, 0.2); box-shadow: none; }
+/* the focused workspace isn't clickable: keep it solid on hover */
+#workspaces button.focused:hover { background: @fg; color: #0a0a0a; }
 
 #cpu             { background: @bg; color: @fg;   border-radius: 13px 0 0 13px; }
 #memory          { background: @bg; color: @pink; }
