@@ -23,7 +23,9 @@ output DP-2 mode 3840x2160@60Hz pos 2194 0 scale 1.75 bg ~/.wallpapers/evening_r
 output * scale 1.75
 exec blueman-applet
 exec dunst
-exec albert
+# xcb/XWayland on purpose: Albert's self-resizing is X11-style and sway ignores it
+# on native Wayland (truncated window on reopen); see albertlauncher/albert#958 #1625
+exec QT_QPA_PLATFORM=xcb albert
 exec keyd-application-mapper -d
 # night light (redshift on i3); settings in ~/.config/gammastep/config.ini
 exec gammastep
@@ -81,7 +83,7 @@ bindsym $mod+Ctrl+3 exec ~/.config/sway/scripts/screenshot.sh full
 bindsym $mod+mod4+Escape exec "exec kitty htop"
 
 # Disable Full screen if possible, and launch Albert (Spotlight replacement)
-bindsym Ctrl+mod4+space exec "swaymsg fullscreen disable && albert show"
+bindsym Ctrl+mod4+space exec "swaymsg fullscreen disable && QT_QPA_PLATFORM=xcb albert show"
 
 # Opens any files using rifle and FZF matching
 bindsym $mod+o exec "swaymsg fullscreen disable && kitty --class opener --name opener ~/.scripts/opener.sh"

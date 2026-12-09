@@ -44,6 +44,7 @@ Scripts live in `scripts/.scripts/` and are added to `$PATH` via `.zshrc`.
 ## Key Architecture Notes
 
 - **Theme:** Catppuccin Mocha throughout (polybar, dunst, rofi, FZF, zathura, lock screen)
+- **Dark mode (2026-12-08):** `gtk-application-prefer-dark-theme=true` in `gtk/.config/gtk-3.0/settings.ini` (GTK3 apps load the theme's bundled `gtk-dark.css`) **plus** `gsettings set org.gnome.desktop.interface color-scheme prefer-dark` — the gsettings half lives in dconf, NOT the repo; re-run it after a fresh install (portal-gtk relays it to Electron apps like Caprine)
 - **Shell:** Zsh with Powerlevel10k prompt; aliases `vim→lvim`, `ls→eza`, `cat→bat`, `ra→ranger`
 - **Editor:** LunarVim (`lvim`) as `$EDITOR`
 - **WM:** i3 with polybar (status bar), picom (compositor), dunst (notifications), albert/rofi (launchers)
