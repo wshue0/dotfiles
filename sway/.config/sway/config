@@ -299,3 +299,6 @@ exec swayidle -w \
     before-sleep '~/.config/sway/scripts/lock.sh'
 # vis (the widget visualizer) records audio nonstop; don't let it count as "audio playing"
 exec sway-audio-idle-inhibit --ignore-source-outputs vis
+
+# hyprwhspr dictation (Alt+Shift+D; setup's default was Super+Alt+D)
+bindsym $mod+Shift+d exec /usr/lib/hyprwhspr/config/hyprland/hyprwhspr-tray.sh record

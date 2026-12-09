@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Sway version of ~/.scripts/i3_restore.sh: start the placer, then launch the apps it places.
+# Sway version of ~/.scripts/i3_restore.sh: start the placer, then launch the apps it places,
+# then reopen the saved terminals.
 # Run once at Sway startup (exec in config). Windows go back to the workspace / scratchpad /
 # floating spot saved by `session.py save` (power.sh and $mod+Shift+s save).
 dir=$(dirname "$(readlink -f "$0")")
@@ -26,4 +27,6 @@ launch '^caprine$' '/usr/lib/caprine/app[.]asar' caprine
 sleep 3
 launch '^spotify$' '/opt/spotify/spotify' spotify
 sleep 2
+# reopen saved kitty windows in their old directories (session.py restore-terminals)
+"$dir/session.py" restore-terminals 30 &
 "$dir/widgets.sh"

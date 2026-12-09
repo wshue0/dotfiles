@@ -8,6 +8,11 @@
                                With app names (case-insensitive), only those apps are placed,
                                so terminals you open meanwhile are left alone.
 
+  session.py restore-terminals [secs]
+                               reopen the saved kitty windows: each one starts in its saved
+                               directory (and reruns its program if it was one of RERUN, e.g.
+                               nvim or htop) and goes back to its workspace / floating spot.
+
 Sway can't pre-build placeholder layouts, so splits within a workspace aren't reproduced,
 but every window returns to its workspace, scratchpad or floating position. Apps are
 launched separately (see session-restore.sh); this only places them.
@@ -18,10 +23,42 @@ import sys
 import threading
 import time
 
+import shlex
+import subprocess
+
 import i3ipc
 
 STATE = os.path.join(os.environ.get("XDG_STATE_HOME", os.path.expanduser("~/.local/state")),
                      "sway-session", "session.json")
+
+
+# Foreground programs reopened in a restored terminal; anything else (ssh, claude, builds...)
+# just gets a shell in the same directory.
+RERUN = {"nvim", "vim", "htop", "btop", "top", "less", "man", "yazi", "ranger", "lazygit"}
+SHELL = os.environ.get("SHELL", "/bin/zsh")
+
+
+def terminal_state(kitty_pid):
+    """(cwd, argv-to-rerun or None) of the shell inside one kitty window, read from /proc."""
+    try:
+        kids = subprocess.run(["pgrep", "-P", str(kitty_pid)], capture_output=True, text=True).stdout.split()
+        for kid in kids:
+            with open(f"/proc/{kid}/comm") as f:
+                if f.read().strip() != os.path.basename(SHELL):
+                    continue        # kitty's own helpers (kitten)
+            cwd = os.readlink(f"/proc/{kid}/cwd")
+            with open(f"/proc/{kid}/stat") as f:
+                tpgid = int(f.read().rsplit(")", 1)[1].split()[5])   # foreground process group
+            cmd = None
+            if tpgid > 0 and tpgid != int(kid):
+                with open(f"/proc/{tpgid}/cmdline", "rb") as f:
+                    argv = [a.decode(errors="replace") for a in f.read().split(b"\0") if a]
+                if argv and os.path.basename(argv[0]) in RERUN:
+                    cmd = argv
+            return cwd, cmd
+    except (OSError, ValueError, IndexError):
+        pass
+    return None, None
 
 
 def app_of(con):
@@ -39,7 +76,11 @@ def save():
         for con in ws.leaves() + [c for c in ws.floating_nodes if not c.nodes]:
             if not (con.pid or con.app_id or con.window_class):
                 continue
+            extra = {}
+            if con.app_id == "kitty" and con.pid:     # widgets/opener use other app_ids
+                extra["cwd"], extra["cmd"] = terminal_state(con.pid)
             windows.append({
+                **extra,
                 "app": app_of(con),
                 "title": con.name or "",
                 "workspace": None if scratch else ws.name,
@@ -59,6 +100,43 @@ def save():
     with open(STATE, "w") as f:
         json.dump({"saved": time.strftime("%Y-%m-%d %H:%M:%S"), "windows": unique}, f, indent=2)
     print(f"saved {len(unique)} windows to {STATE}")
+
+
+def restore_terminals(timeout):
+    try:
+        with open(STATE) as f:
+            saved = [w for w in json.load(f)["windows"] if w["app"] == "kitty"]
+    except (OSError, ValueError, KeyError):
+        return
+    ipc = i3ipc.Connection()
+    procs = []
+    for w in saved:
+        cwd = w.get("cwd") if w.get("cwd") and os.path.isdir(w["cwd"]) else os.path.expanduser("~")
+        argv = ["kitty", "--directory", cwd]
+        if w.get("cmd"):
+            argv += [SHELL, "-ic", f"{shlex.join(w['cmd'])}; exec {shlex.quote(SHELL)}"]
+        procs.append((subprocess.Popen(argv, start_new_session=True, stdout=subprocess.DEVNULL,
+                                       stderr=subprocess.DEVNULL, cwd=cwd), w))
+    # each `kitty` is its own process, so match windows by pid and place them
+    deadline = time.time() + timeout
+    while procs and time.time() < deadline:
+        cons = {c.pid: c for c in ipc.get_tree().leaves() if c.pid}
+        for proc, w in list(procs):
+            con = cons.get(proc.pid)
+            if not con:
+                continue
+            if w["scratchpad"]:
+                cmds = ["move scratchpad"]
+            else:
+                cmds = [f'move container to workspace "{w["workspace"]}"']
+                if w["floating"]:
+                    r = w["rect"]
+                    cmds += ["floating enable", f'resize set {r["width"]} px {r["height"]} px',
+                             f'move position {r["x"]} px {r["y"]} px']
+            ipc.command(f"[con_id={con.id}] " + ", ".join(cmds))
+            procs.remove((proc, w))
+        time.sleep(0.3)
+    print(f"terminals: {len(saved) - len(procs)} restored, {len(procs)} not seen")
 
 
 def restore(timeout, apps=None):
@@ -122,6 +200,8 @@ if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else ""
     if cmd == "save":
         save()
+    elif cmd == "restore-terminals":
+        restore_terminals(float(sys.argv[2]) if len(sys.argv) > 2 else 30)
     elif cmd == "restore":
         restore(float(sys.argv[2]) if len(sys.argv) > 2 else 90, sys.argv[3:])
     else:

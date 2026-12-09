@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Launch Sway with this machine's settings. Use instead of plain `sway`
-# (from a TTY now; later from the LightDM session entry).
+# Started from a TTY, or from LightDM's "Sway" entry: /usr/share/wayland-sessions/sway.desktop
+# is edited to Exec= this script and kept by NoUpgrade in /etc/pacman.conf (see CLAUDE.md).
 
 # GTK apps at scale 1.75 looked too large vs i3 (where Xft.dpi only scaled text): shrink GTK text.
 export GDK_DPI_SCALE=0.85
