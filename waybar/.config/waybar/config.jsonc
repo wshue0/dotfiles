@@ -3,10 +3,10 @@
   "output": "HDMI-A-1",
   "layer": "top",
   "position": "bottom",
-  "height": 26,
-  "margin-left": 10,
-  "margin-right": 10,
-  "margin-bottom": 10,
+  // the window spans the 10px strips above, below and beside the 26px pills (they sit in
+  // CSS margins) so the open power menu can claim them as hover area; Sway's
+  // `gaps bottom -10` on workspaces 1-10 gives back the 10px this adds to the exclusive zone
+  "height": 46,
   "spacing": 0,
   "modules-left": [
     "tray",
@@ -22,6 +22,7 @@
     "mpris"
   ],
   "modules-right": [
+    "custom/timer",
     "custom/brightness",
     "custom/volume",
     "network",
@@ -74,6 +75,16 @@
     "tooltip": false,
     "on-click": "thunar ~/Downloads"
   },
+  // countdown timer: left-click opens the timer window (scripts/timer-ui.py), right-click
+  // cancels; state and logic in scripts/timer.sh
+  "custom/timer": {
+    "exec": "~/.config/waybar/scripts/timer.sh status",
+    "return-type": "json",
+    "interval": 1,
+    "signal": 9,
+    "on-click": "~/.config/waybar/scripts/timer.sh pick",
+    "on-click-right": "~/.config/waybar/scripts/timer.sh cancel"
+  },
   "custom/music-prev": {
     "format": "󰒮",
     "tooltip": false,
@@ -122,8 +133,7 @@
     "drawer": {
       "transition-duration": 300,
       "transition-left-to-right": false,
-      "children-class": "power-child",
-      "click-to-reveal": true
+      "children-class": "power-child"
     },
     "modules": [
       "custom/power",
