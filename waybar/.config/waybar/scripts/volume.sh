@@ -10,7 +10,7 @@
 # own process group even when run by hand, so `kill 0` only hits this script's tree
 [[ $(ps -o pgid= -p $$ | tr -d ' ') == "$$" ]] || exec setsid "$0" "$@"
 trap '' PIPE
-trap 'trap - EXIT; kill 0' EXIT TERM HUP INT
+trap 'trap - EXIT TERM HUP INT; kill 0' EXIT TERM HUP INT   # clear all traps first: kill 0 signals this shell too
 
 emit() { jq -cn --arg t "$1" --arg c "$2" '{text: $t, class: $c}' || exit; }
 

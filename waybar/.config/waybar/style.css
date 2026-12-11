@@ -7,6 +7,7 @@
 @define-color yellow  #FAE3B0;
 @define-color sky     #89DCEB;
 @define-color pink    #F5C2E7;
+@define-color mauve   #CBA6F7;  /* Catppuccin Mocha mauve: timer accent */
 
 * {
   /* CJK fallback: Sarasa Mono J shares Iosevka metrics, so Japanese titles stay centered
@@ -22,14 +23,15 @@ window#waybar { background: transparent; color: @fg; }
 tooltip { background: @bg; border: 1px solid @blue; border-radius: 10px; }
 
 /* every block: padded, pill ends added per group below */
-#tray, #workspaces, #custom-music-prev, #custom-music-next, #mpris,
+#tray, #workspaces, #cpu, #memory, #custom-gpu-temp, #custom-downloads, #custom-timer,
+#custom-music-prev, #custom-music-next, #mpris,
 #custom-brightness, #custom-volume, #network, #clock, #power {
   padding: 0 9px;
-  margin: 0;
+  margin: 10px 0;  /* the bar window is 46px: pills are 26px, centered (see config.jsonc) */
 }
 
 /* ---- left: tray | workspaces | cpu memory gpu | downloads ---- */
-#tray { background: @bg; border-radius: 13px; }
+#tray { background: @bg; border-radius: 13px; margin-left: 10px; }
 
 #workspaces { background: @bg; border-radius: 13px; padding: 0; }
 #workspaces button {
@@ -47,6 +49,11 @@ tooltip { background: @bg; border: 1px solid @blue; border-radius: 10px; }
 #custom-gpu-temp { background: @bg; color: @red;  border-radius: 0 13px 13px 0; }
 
 #custom-downloads { background: @fg; color: @bg; border-radius: 13px; }
+/* timer: its own pill; mauve while counting, light when paused, red when done */
+#custom-timer     { background: @fg; color: @bg; border-radius: 13px; }
+#custom-timer.running { background: @mauve; }
+#custom-timer.paused  { background: @fg; color: @bg; }
+#custom-timer.ringing { background: @red; }
 
 /* ---- center: music strip ---- */
 #custom-music-prev, #custom-music-next, #mpris { background: @blue; color: @bg; }
@@ -63,6 +70,14 @@ tooltip { background: @bg; border: 1px solid @blue; border-radius: 10px; }
 
 #power { background: @bg; border-radius: 13px; padding: 0 4px; }
 #custom-power    { color: @fg;     padding: 0 8px; }
+/* open menu: swap the transparent margins for transparent borders (same layout), which
+   count as part of the group, so the cursor can stray 10px above/below/right (to the
+   screen edge) and 8px left before the menu closes */
+#power { margin-right: 10px; }
+#power.expanded {
+  margin: 0; border-style: solid; border-color: transparent; border-width: 10px 10px 10px 8px;
+  background-clip: padding-box; border-radius: 23px;
+}
 /* open menu (drawer "expanded"): inverted power icon */
 #power.expanded #custom-power { background: @fg; color: @bg; border-radius: 10px; }
 #custom-lock     { color: @yellow; padding: 0 8px; }
@@ -72,5 +87,5 @@ tooltip { background: @bg; border: 1px solid @blue; border-radius: 10px; }
 #custom-poweroff { color: @pink;   padding: 0 8px; }
 
 /* space only between groups (bar "spacing" is 0 so strips stay joined):
-   tray | workspaces | cpu-mem-gpu | downloads      music      brightness..clock | power */
-#workspaces, #cpu, #custom-downloads, #power { margin-left: 8px; }
+   tray | workspaces | cpu-mem-gpu | downloads      music      timer | brightness..clock | power */
+#workspaces, #cpu, #custom-downloads, #custom-brightness, #power { margin-left: 8px; }

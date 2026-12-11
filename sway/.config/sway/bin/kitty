@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# Sway-only kitty wrapper (on PATH via start-sway.sh). Turns off NVIDIA explicit sync for
+# kitty only: on driver 615.78.08 a resume error (NVIDIA/open-gpu-kernel-modules#1586) can
+# leave a kitty window spinning at 100% CPU or freezing Sway whenever the pointer is over it.
+# Reported workaround from that issue; Sway itself keeps explicit sync. Programs started from
+# kitty inherit the variable too. Remove this file to undo.
+exec env __NV_DISABLE_EXPLICIT_SYNC=1 /usr/bin/kitty "$@"
