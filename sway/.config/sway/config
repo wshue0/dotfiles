@@ -25,7 +25,10 @@ exec blueman-applet
 exec dunst
 # xcb/XWayland on purpose: Albert's self-resizing is X11-style and sway ignores it
 # on native Wayland (truncated window on reopen); see albertlauncher/albert#958 #1625
-exec QT_QPA_PLATFORM=xcb albert
+# an albert from the previous session can outlive logout; albert is single-instance, so
+# the new one would just exit. The leftover is usually deadlocked (its X display is gone)
+# and ignores SIGTERM, so stop it, then force it
+exec sh -c 'pkill -x albert; sleep 1; pkill -9 -x albert; QT_QPA_PLATFORM=xcb exec albert'
 exec keyd-application-mapper -d
 # night light (redshift on i3); settings in ~/.config/gammastep/config.ini
 exec gammastep
@@ -58,6 +61,18 @@ workspace $ws9 output HDMI-A-1
 workspace $ws10 output HDMI-A-1
 # The right monitor starts on its own spare workspace 11, so none of 1-10 opens there.
 workspace 11 output DP-2
+# waybar's window is 10px taller than its pills (hover room for the power menu, see
+# waybar/config.jsonc); give that back so windows on the bar's monitor keep their size
+workspace $ws1 gaps bottom -10
+workspace $ws2 gaps bottom -10
+workspace $ws3 gaps bottom -10
+workspace $ws4 gaps bottom -10
+workspace $ws5 gaps bottom -10
+workspace $ws6 gaps bottom -10
+workspace $ws7 gaps bottom -10
+workspace $ws8 gaps bottom -10
+workspace $ws9 gaps bottom -10
+workspace $ws10 gaps bottom -10
 # Move the current workspace to the other monitor (and back) on purpose
 bindsym $mod+Ctrl+Shift+Right move workspace to output right
 bindsym $mod+Ctrl+Shift+Left  move workspace to output left
@@ -141,7 +156,8 @@ bindsym $mod+v split v
 default_orientation horizontal
 
 # enter fullscreen mode for the focused container
-bindsym $mod+f fullscreen toggle
+# Chrome: maximize instead (fills the output, keeps tabs/toolbar); see scripts/maximize.sh
+bindsym $mod+f exec ~/.config/sway/scripts/maximize.sh
 
 # change container layout (stacked, tabbed, toggle split)
 #bindsym $mod+s layout stacking
@@ -296,7 +312,8 @@ exec swayidle -w \
     timeout 840 'notify-send "Screen Locking In:" "1 Minute"' \
     timeout 900 '~/.config/sway/scripts/lock.sh' \
     timeout 960 'systemctl suspend' \
-    before-sleep '~/.config/sway/scripts/lock.sh'
+    before-sleep '~/.config/sway/scripts/lock.sh' \
+    after-resume '~/.config/sway/scripts/after-resume.sh'
 # vis (the widget visualizer) records audio nonstop; don't let it count as "audio playing"
 exec sway-audio-idle-inhibit --ignore-source-outputs vis
 

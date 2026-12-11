@@ -30,3 +30,6 @@ sleep 2
 # reopen saved kitty windows in their old directories (session.py restore-terminals)
 "$dir/session.py" restore-terminals 30 &
 "$dir/widgets.sh"
+# start on the widgets workspace once they are placed (here, not in widgets.sh: the
+# after-resume hook re-runs widgets.sh and shouldn't switch workspaces)
+swaymsg -q 'workspace --no-auto-back-and-forth number 10'
