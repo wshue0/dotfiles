@@ -21,7 +21,9 @@ font pango:Liberation Sans  10
 output HDMI-A-1 mode 3840x2160 pos 0 0 scale 1.75 bg ~/.wallpapers/wallpaper.png fill
 output DP-2 mode 3840x2160@60Hz pos 2194 0 scale 1.75 bg ~/.wallpapers/evening_right.png fill
 output * scale 1.75
-exec blueman-applet
+# start the Bluetooth tray applet only once waybar's tray is up: launched together, its
+# icon registered while the tray was still starting and never showed (until a reload)
+exec sh -c 'for _ in $(seq 40); do busctl --user get-property org.kde.StatusNotifierWatcher /StatusNotifierWatcher org.kde.StatusNotifierWatcher IsStatusNotifierHostRegistered 2>/dev/null | grep -q true && break; sleep 0.5; done; sleep 1; exec blueman-applet'
 exec dunst
 # xcb/XWayland on purpose: Albert's self-resizing is X11-style and sway ignores it
 # on native Wayland (truncated window on reopen); see albertlauncher/albert#958 #1625
