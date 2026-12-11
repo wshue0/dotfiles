@@ -1,0 +1,39 @@
+#!/usr/bin/env bash
+# Start Claude Code against the Mac Studio's Splash (Qwen3.8 Flash-Next) over Tailscale.
+set -euo pipefail
+
+# The Mac's address and the API key stay out of this (public) repo, in ~/.config/splash/:
+#   host  base URL of Splash, e.g. http://<mac>.<tailnet>.ts.net:8443
+#   key   bearer token
+MODEL="unsloth/Qwen3.8-Flash-Next-GGUF:UD-Q4_K_XL-engram-Q8_0"
+HOST_FILE="$HOME/.config/splash/host"
+KEY_FILE="$HOME/.config/splash/key"
+
+[ -r "$HOST_FILE" ] || { echo "no readable Splash URL at $HOST_FILE" >&2; exit 1; }
+[ -r "$KEY_FILE" ] || { echo "no readable key at $KEY_FILE" >&2; exit 1; }
+HOST="$(tr -d '\r\n' < "$HOST_FILE")"
+KEY="$(tr -d '\r\n' < "$KEY_FILE")"
+
+# Fail fast if the Mac or Splash isn't reachable, instead of Claude Code hanging.
+code=$(curl -s -m 10 -o /dev/null -w '%{http_code}' -H "Authorization: Bearer $KEY" "$HOST/v1/models" || true)
+[ "$code" = 200 ] || { echo "Splash not reachable (HTTP $code): is the Mac awake and Splash running?" >&2; exit 1; }
+
+export ANTHROPIC_BASE_URL="$HOST"
+export ANTHROPIC_AUTH_TOKEN="$KEY"
+export ANTHROPIC_MODEL="$MODEL"
+# Every model slot points at the one served model, so background tasks and subagents don't ask for Claude models.
+export ANTHROPIC_DEFAULT_OPUS_MODEL="$MODEL"
+export ANTHROPIC_DEFAULT_SONNET_MODEL="$MODEL"
+export ANTHROPIC_DEFAULT_HAIKU_MODEL="$MODEL"
+export ANTHROPIC_SMALL_FAST_MODEL="$MODEL"   # older Claude Code versions
+unset ANTHROPIC_API_KEY                       # so a real key in your shell can't take precedence
+export CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1   # no telemetry or update checks to Anthropic
+export API_TIMEOUT_MS=1800000                 # 30 min, matching Splash's own request timeout
+export CLAUDE_CODE_MAX_CONTEXT_TOKENS=262144   # Splash's real window (context_length in /v1/models); unknown IDs otherwise default to 1M
+# Auto mode: Splash doesn't run Anthropic's server-side safety review, so every action that
+# needs a verdict was denied. Have Claude Code send its own classifier requests instead, to the
+# local model. Weaker than Anthropic's classifier (treat as light review) and unsupported.
+export CLAUDE_CODE_AUTO_MODE_SERVER=0
+export CLAUDE_CODE_AUTO_MODE_MODEL="$MODEL"
+
+exec claude "$@"
